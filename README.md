@@ -13,3 +13,13 @@ Android launches `${applicationId}://open/...`. Call next() on start/resume; it 
 
 Run `composer test` for the PHP bridge contract. Native behavior requires a device.
  Regenerate the manifest AAR with `python3 bin/manifest` after editing XML.
+
+
+## Desktop support
+
+Windows and Linux: configure the OS scheme handler to pass a single URL argument to the packaged executable. Linux launchers that do not forward arguments must pass it to surface.bin through a wrapper. Only process startup is supported. The scheme must match SURFACE_APP_ID.
+
+
+## Additional platforms
+
+On iOS and macOS use the platform-bridges SDK and a unique app bundle ID. The SDK registers the bundle identifier as a custom scheme. Use `<bundle-id>://open/...` and drain `next()` on resume. Up to 16 URLs are retained in memory. No verified HTTPS association.
