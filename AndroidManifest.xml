@@ -1,0 +1,13 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="dev.surfacephp.plugins.deeplinks">
+    <application>
+        <activity android:name=".DeepLinks$Entry" android:exported="true" android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="${applicationId}" android:host="open"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
