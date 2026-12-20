@@ -1,6 +1,7 @@
 {
     "name": "surfacephp/deep-links",
     "description": "Receive mobile and desktop links and validate OAuth callbacks",
+    "type": "library",
     "license": "MIT",
     "require": {
         "php": "^8.4",
