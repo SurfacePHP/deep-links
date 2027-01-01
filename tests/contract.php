@@ -25,4 +25,14 @@ try {
 if (DeepLinks::authorizationCode('demo://open?state=x&code=a%2Bb', 'demo://open', 'x') !== 'a+b') {
     throw new LogicException('Code changed');
 }
+foreach (['%', '%2', 'a%GG', 'a%0D%0A', 'a%00', 'a b', 'a#', 'a&=v', 'a&%63ode=b', 'a&state=x', 'a&error=bad'] as $input) {
+    try {
+        DeepLinks::authorizationCode("demo://open?state=x&code=$input", 'demo://open', 'x');
+        throw new LogicException('Malformed callback accepted');
+    } catch (InvalidArgumentException) {
+    }
+}
+if (DeepLinks::authorizationCode('demo://open?code=ab%2B%3D&state=%25%2B', 'demo://open', '%+') !== 'ab+=') {
+    throw new LogicException('Encoded state or code changed');
+}
 echo "DeepLinks contract passed\n";

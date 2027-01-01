@@ -17,6 +17,7 @@
             "plugin": "deep_links",
             "android": {
                 "class": "dev.surfacephp.plugins.deeplinks.DeepLinks",
+                "appLinks": true,
                 "sources": "android",
                 "maven": [
                     "androidx.core:core:1.16.0"
